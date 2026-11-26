@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AP Almira Clan – Member Information Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0e4f94;
+      --navy-border: #44607e;
+      --black-border: #222222;
+      --lavender: #edeef5;
+      --text-italic: #3a5c82;
+      --page-max: 980px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Verdana, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      background: #ffffff;
+    }
+
+    /* Header / Banner */
+    .header {
+      position: relative;
+      height: 205px;
+      background: url('almira_banner.png') left top / cover no-repeat;
+    }
+
+    /* The reference design has a clean, hard edge between the banner and the
+       white page (no fade), so no ::after gradient overlay is used here. */
+
+    /* The banner image already carries the "Abundio-Pascuala ALMIRA" title and
+       tagline as part of its artwork, so the text below is kept for screen
+       readers / SEO but not shown twice on screen. */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      margin: -1px;
+    }
+
+    .form-wrapper {
+      padding: 10px 28px 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Reference number row */
+    .refno-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .refno-labels {
+      text-align: right;
+    }
+
+    .refno-labels .big {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .refno-labels .small {
+      display: block;
+      color: var(--text-italic);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .refno-box {
+      width: 170px;
+      height: 34px;
+      border: 1.5px dotted #999;
+      background: transparent;
+    }
+
+    /* Main title */
+    .main-title {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      letter-spacing: 0.3px;
+      margin: 18px 0 34px;
+      text-transform: uppercase;
+    }
+
+    /* Section ribbon + box */
+    .section { margin: 0 0 30px; }
+
+    .ribbon-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .ribbon {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      padding: 10px 26px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: -2px;
+      position: relative;
+      z-index: 2;
+      min-width: 38%;
+    }
+
+    .box {
+      border: 2px solid var(--navy-border);
+      position: relative;
+      z-index: 1;
+      background: #fff;
+    }
+
+    .box.dark { border-color: var(--black-border); }
+
+    .row-label, .row-input, .row-divider {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+    }
+
+    .row-divider {
+      grid-template-columns: 1fr;
+      background: var(--lavender);
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 9px 10px;
+      font-size: 0.95rem;
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .row-label > div, .row-input > div {
+      padding: 9px 18px;
+    }
+
+    .row-label > div:first-child, .row-input > div:first-child {
+      border-right: 1px solid var(--navy-border);
+    }
+
+    .row-label {
+      background: var(--lavender);
+      border-top: 1px solid var(--navy-border);
+    }
+
+    .box > .row-label:first-child, .box > .row-divider:first-child { border-top: none; }
+
+    .plain-label { font-weight: 700; color: var(--navy); font-size: 0.85rem; }
+    .plain-note { font-style: italic; font-weight: 500; color: var(--text-italic); font-size: 0.85rem; margin-left: 4px; }
+
+    .field-label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .field-label .note {
+      text-transform: none;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--text-italic);
+      font-size: 0.85rem;
+      margin-left: 4px;
+    }
+
+    .inline-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, textarea, select {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      font-style: italic;
+      color: var(--text-italic);
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    input:focus, textarea:focus { background: #f3f7fc; }
+
+    textarea { resize: vertical; min-height: 36px; font-style: italic; }
+
+    .sub-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-f-m { display: flex; gap: 18px; align-items: center; }
+
+    input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--navy);
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+      flex: none;
+    }
+
+    input[type="radio"]:checked { background: var(--navy); }
+
+    input[type="radio"]:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+    label.radio-label {
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    /* Contact info rows (no divider between Contact Info and Address) */
+    .contact-box .row-input { grid-template-columns: 220px 1fr; }
+    .contact-box .row-input + .row-input { border-top: none; }
+    .contact-box .row-input > div:first-child {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+    .contact-box .row-input > div:first-child small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--text-italic);
+    }
+
+    /* Family origin radio list */
+    .family-name-row {
+      padding: 10px 18px;
+      border-top: 1px solid var(--black-border);
+    }
+
+    .radio-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 6px 18px 16px;
+    }
+
+    .radio-columns .col { display: flex; flex-direction: column; gap: 10px; }
+    .radio-columns .col:first-child { border-right: 1px solid var(--black-border); padding-right: 16px; }
+    .radio-columns .col:last-child { padding-left: 16px; }
+
+    .note-text {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.92rem;
+      text-align: left;
+      margin: 22px 2px;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .submit-row {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .btn-submit {
+      background: var(--navy);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 15px 55px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(14,79,148,0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #0a3d73;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(14,79,148,0.45);
+    }
+
+    @media (max-width: 720px) {
+      .header { height: 150px; }
+      .form-wrapper { padding: 10px 18px 40px; }
+      .main-title { font-size: 1.5rem; }
+      .row-label, .row-input { grid-template-columns: 1fr; }
+      .row-label > div:first-child, .row-input > div:first-child { border-right: none; border-bottom: 1px solid var(--navy-border); }
+      .contact-box .row-input { grid-template-columns: 1fr; }
+      .radio-columns { grid-template-columns: 1fr; }
+      .radio-columns .col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--black-border); padding-bottom: 10px; margin-bottom: 4px; }
+      .radio-columns .col:last-child { padding-left: 0; }
+      .ribbon { min-width: 55%; }
+    }
+
+    @media (max-width: 420px) {
+      .header { height: 115px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header"></div>
+
+  <div class="form-wrapper">
+
+    <h1 class="visually-hidden">ALMIRA</h1>
+    <div class="visually-hidden">You are a vital link to our lineage</div>
+
+    <div class="refno-row">
+      <div class="refno-labels">
+        <span class="big">Reference No.</span>
+        <span class="small">(For Web Admin Use Only)</span>
+      </div>
+      <div class="refno-box"></div>
+    </div>
+
+    <h2 class="main-title">AP Almira Clan Member Information</h2>
+
+    <form name="almira-member-form" id="memberForm">
+
+      <!-- Hidden field for reference number, filled in later by the admin -->
+      <input type="hidden" name="Reference No." value="">
+
+      <div class="section">
+        <div class="ribbon-wrap"><div class="ribbon">PERSONAL INFORMATION</div></div>
+        <div class="box">
+
+          <div class="row-label">
+            <div class="field-label">Name</div>
+            <div class="field-label">Nickname</div>
+          </div>
+          <div class="row-input">
+            <div><input type="text" name="Full Name" required placeholder="First, Middle, Last"></div>
+            <div><input type="text" name="Nickname"></div>
+          </div>
+
+          <div class="row-label">
+            <div class="field-label inline-field">
+              <span>Sex <span class="note">(assigned at birth)</span></span>
+              <span class="radio-f-m">
+                <label class="radio-label"><input type="radio" name="Sex" value="F" required> F</label>
+                <label class="radio-label"><input type="radio" name="Sex" value="M"> M</label>
+              </span>
+            </div>
+            <div class="field-label">Gender Identity</div>
+          </div>
+          <div class="row-input">
+            <div></div>
+            <div><input type="text" name="Gender Identity"></div>
+          </div>
+
+          <div class="row-label">
+            <div class="field-label">Birthday</div>
+            <div class="field-label">Siblings</div>
+          </div>
+          <div class="row-input">
+            <div><input type="date" name="Birthday" required></div>
+            <div class="sub-split">
+              <div><span class="plain-label">total&nbsp;</span><input type="number" name="Siblings Total" min="0" style="width:60px;display:inline-block;"></div>
+              <div><span class="plain-label">birth order <span class="plain-note">(1st, 2nd, etc.)</span></span><input type="text" name="Birth Order"></div>
+            </div>
+          </div>
+
+          <div class="row-label">
+            <div class="field-label">Highest Educational Attainment <span class="note">(optional)</span></div>
+            <div></div>
+          </div>
+          <div class="row-input">
+            <div style="grid-column: 1 / -1;"><input type="text" name="Education"></div>
+          </div>
+
+          <div class="row-divider">CONTACT INFORMATION</div>
+
+          <div class="box contact-box" style="border:none;">
+            <div class="row-input">
+              <div>Contact Info<br><small>(phone, email and social media info)</small></div>
+              <div><textarea name="Contact Info" rows="2" style="font-style:normal;"></textarea></div>
+            </div>
+            <div class="row-input">
+              <div>Address</div>
+              <div><textarea name="Address" rows="2" style="font-style:normal;"></textarea></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="ribbon-wrap"><div class="ribbon" style="min-width:26%;">ANCESTORS</div></div>
+        <div class="box dark">
+          <div class="row-divider">AP ALMIRA FAMILY ORIGIN</div>
+          <div class="family-name-row field-label">Family Name <span class="note">(Please mark your choice)</span></div>
+          <div class="radio-columns">
+            <div class="col">
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Atanacia Almira - Bonifacio BANAGAN" required> Atanacia Almira - Bonifacio BANAGAN</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Tomasa Almira - Mauricio BATAANON"> Tomasa Almira - Mauricio BATAANON</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Flavia Laureles - Alberto ALMIRA"> Flavia Laureles - Alberto ALMIRA</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Agueda Manaog - Marcelo ALMIRA"> Agueda Manaog - Marcelo ALMIRA</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Balbina Almira - Ceferino JUGUETA"> Balbina Almira - Ceferino JUGUETA</label>
+            </div>
+            <div class="col">
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Eufrocina Alpajora - Mariano ALMIRA"> Eufrocina Alpajora - Mariano ALMIRA</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Bonifacia Jugueta - Roman ALMIRA"> Bonifacia Jugueta - Roman ALMIRA</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Severa Almira - Cirilo AMAN"> Severa Almira - Cirilo AMAN</label>
+              <label class="radio-label"><input type="radio" name="Family Origin" value="Filomena Almira - Miguel REMOLONA"> Filomena Almira - Miguel REMOLONA</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="ribbon-wrap"><div class="ribbon" style="min-width:20%;">PARENTS</div></div>
+        <div class="box dark">
+          <div class="row-label">
+            <div class="field-label">Mother (Name)</div>
+            <div class="field-label">Nickname</div>
+          </div>
+          <div class="row-input">
+            <div><input type="text" name="Mother Full Name" placeholder="First, Middle, Last"></div>
+            <div><input type="text" name="Mother Nickname"></div>
+          </div>
+          <div class="row-label">
+            <div class="field-label">Father (Name)</div>
+            <div class="field-label">Nickname</div>
+          </div>
+          <div class="row-input">
+            <div><input type="text" name="Father Full Name" placeholder="First, Middle, Last"></div>
+            <div><input type="text" name="Father Nickname"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note-text">
+        Please note that the records of siblings and own immediate family, if any,<br>
+        will be automatically generated by the system
+      </p>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-submit">SUBMIT MY INFORMATION</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+// === Google Forms / Sheet submission (replace with your actual script URL) ===
+const scriptURL = 'https://script.google.com/macros/s/AKfycby1nAzA8beoBFvVAPbsvc6yQohERUd1tb-OH-NcntTtr0ndhSIU3lMiFcsPoxr5Ki-0oQ/exec';
+
+document.getElementById('memberForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const formData = new FormData(form);
+
+  fetch(scriptURL, {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => {
+    if (response.ok) {
+      alert('Thank you! Your information has been received.');
+      form.reset();
+    } else {
+      alert('Something went wrong. Please try again.');
+    }
+  })
+  .catch(() => alert('Network error. Please check your connection and try again.'));
+});
+</script>
+
+</body>
+</html>

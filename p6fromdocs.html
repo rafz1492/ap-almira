@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AP Almira Clan – Member Information Sheet</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a2b3d;
+      color: #111;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    /* Header / Banner */
+    .header {
+      position: relative;
+      height: 205px;
+      background: url('almira_banner.png') left top / cover no-repeat;
+    }
+
+    /* No fade overlay: at this shorter, correctly-proportioned height a
+       bottom-fade would wash out the title baked into the banner artwork. */
+
+    .form-wrapper {
+      padding: 40px 30px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      text-align: center;
+      color: #004d40;
+      font-size: 2.6rem;
+      margin-bottom: 0.4em;
+      letter-spacing: 1px;
+    }
+
+    .tagline {
+      text-align: center;
+      color: #00695c;
+      font-size: 1.35rem;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+
+    h2.section-title {
+      background: #00695c;
+      color: white;
+      padding: 12px 20px;
+      margin: 2.2rem 0 1.2rem;
+      border-radius: 6px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.8rem;
+    }
+
+    td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      border: 1px solid #ddd;
+    }
+
+    td:first-child {
+      background: #f8f9fa;
+      font-weight: 600;
+      width: 28%;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      padding: 8px 0;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .note {
+      font-size: 0.95rem;
+      color: #555;
+      text-align: center;
+      margin: 2rem 0;
+      font-style: italic;
+    }
+
+    .submit-row {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .btn-submit {
+      background: #00695c;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      padding: 16px 60px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,105,92,0.3);
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #004d40;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,105,92,0.4);
+    }
+
+    @media (max-width: 720px) {
+      .header { height: 150px; }
+      .form-wrapper { padding: 30px 20px 50px; }
+      h1 { font-size: 2.1rem; }
+      .btn-submit { padding: 14px 50px; font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header"></div>
+
+  <div class="form-wrapper">
+
+    <h1>AP Almira Clan Member Information</h1>
+    <div class="tagline">You are a vital link to our lineage</div>
+
+    <form name="almira-member-form" id="memberForm">
+
+      <!-- Hidden field for reference number if you want the admin to fill it later -->
+      <input type="hidden" name="Reference No." value="">
+
+      <h2 class="section-title">PERSONAL INFORMATION</h2>
+      <table>
+        <tr>
+          <td>Name</td>
+          <td colspan="3"><input type="text" name="Full Name" required placeholder="First Middle Last"></td>
+        </tr>
+        <tr>
+          <td>Nickname</td>
+          <td><input type="text" name="Nickname"></td>
+          <td>Sex (assigned at birth)</td>
+          <td>
+            <label><input type="radio" name="Sex" value="F" required> F</label>
+              <label><input type="radio" name="Sex" value="M"> M</label>
+          </td>
+        </tr>
+        <tr>
+          <td>Gender Identity</td>
+          <td><input type="text" name="Gender Identity"></td>
+          <td>Birthday</td>
+          <td><input type="date" name="Birthday" required></td>
+        </tr>
+        <tr>
+          <td>Siblings</td>
+          <td><input type="number" name="Siblings Total" min="0" style="width:80px;"> total</td>
+          <td>Birth order</td>
+          <td><input type="text" name="Birth Order" placeholder="1st, 2nd, etc."></td>
+        </tr>
+        <tr>
+          <td>Highest Educational Attainment <small>(optional)</small></td>
+          <td colspan="3"><input type="text" name="Education"></td>
+        </tr>
+      </table>
+
+      <h2 class="section-title">CONTACT INFORMATION</h2>
+      <table>
+        <tr>
+          <td>Contact Info<br><small>phone · email · social media</small></td>
+          <td><textarea name="Contact Info" rows="4"></textarea></td>
+        </tr>
+        <tr>
+          <td>Address</td>
+          <td><textarea name="Address" rows="3"></textarea></td>
+        </tr>
+      </table>
+
+      <h2 class="section-title">AP ALMIRA FAMILY ORIGIN</h2>
+      <div class="checkbox-group" style="padding: 0 20px;">
+        <label><input type="radio" name="Family Origin" value="Atanacia Almira - Bonifacio BANAGAN"> Atanacia Almira - Bonifacio BANAGAN</label>
+        <label><input type="radio" name="Family Origin" value="Tomasa Almira - Mauricio BATAANON"> Tomasa Almira - Mauricio BATAANON</label>
+        <label><input type="radio" name="Family Origin" value="Flavia Laureles - Alberto ALMIRA"> Flavia Laureles - Alberto ALMIRA</label>
+        <label><input type="radio" name="Family Origin" value="Agueda Manaog - Marcelo ALMIRA"> Agueda Manaog - Marcelo ALMIRA</label>
+        <label><input type="radio" name="Family Origin" value="Balbina Almira - Ceferino JUGUETA"> Balbina Almira - Ceferino JUGUETA</label>
+        <label><input type="radio" name="Family Origin" value="Eufrocina Alpajora - Mariano ALMIRA"> Eufrocina Alpajora - Mariano ALMIRA</label>
+        <label><input type="radio" name="Family Origin" value="Bonifacia Jugueta - Roman ALMIRA"> Bonifacia Jugueta - Roman ALMIRA</label>
+        <label><input type="radio" name="Family Origin" value="Severa Almira - Cirilo AMAN"> Severa Almira - Cirilo AMAN</label>
+        <label><input type="radio" name="Family Origin" value="Filomena Almira - Miguel REMOLONA"> Filomena Almira - Miguel REMOLONA</label>
+      </div>
+
+      <h2 class="section-title">PARENTS</h2>
+      <table>
+        <tr>
+          <td>Mother (First Middle Last)</td>
+          <td><input type="text" name="Mother Full Name"></td>
+          <td>Nickname</td>
+          <td><input type="text" name="Mother Nickname" style="width:160px;"></td>
+        </tr>
+        <tr>
+          <td>Father (First Middle Last)</td>
+          <td><input type="text" name="Father Full Name"></td>
+          <td>Nickname</td>
+          <td><input type="text" name="Father Nickname" style="width:160px;"></td>
+        </tr>
+      </table>
+
+      <p class="note">
+        PLEASE NOTE THAT RECORDS OF SIBLINGS AND OWN IMMEDIATE FAMILY, IF ANY, WILL BE AUTOMATICALLY GENERATED BY THE SYSTEM
+      </p>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-submit">SUBMIT MY INFORMATION</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+// === Google Forms / Sheet submission (replace with your actual script URL) ===
+const scriptURL = 'https://script.google.com/macros/s/AKfycby1nAzA8beoBFvVAPbsvc6yQohERUd1tb-OH-NcntTtr0ndhSIU3lMiFcsPoxr5Ki-0oQ/exec';
+
+document.getElementById('memberForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const form = e.target;
+  const formData = new FormData(form);
+
+  fetch(scriptURL, {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => {
+    if (response.ok) {
+      alert('Thank you! Your information has been received.');
+      form.reset();
+    } else {
+      alert('Something went wrong. Please try again.');
+    }
+  })
+  .catch(() => alert('Network error. Please check your connection and try again.'));
+});
+</script>
+
+</body>
+</html>
+

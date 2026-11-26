@@ -1,0 +1,223 @@
+/* =============================================
+   Almira Clan Website — Shared Stylesheet
+   ============================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Full-viewport background container */
+.landing-container {
+  width: 100%;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  background-color: #0d5b66;
+  position: relative;
+}
+
+/* =============================================
+   Base button reset
+   ============================================= */
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.hotspot:hover {
+  box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.8);
+  transform: scale(1.05);
+}
+
+.hotspot:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 25px 8px rgba(255, 76, 216, 1);
+}
+
+/* =============================================
+   Navigation bar buttons (top of page)
+   ============================================= */
+.nav-home {
+  right: 69.5%;
+  bottom: 91%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.nav-clan {
+  right: 65.5%;
+  bottom: 91%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+/* =============================================
+   Bottom menu nav buttons
+   ============================================= */
+.nav-identity {
+  right: 50.5%;
+  bottom: 5%;
+  width: 130px;
+  height: 50px;
+}
+
+.nav-news {
+  right: 41%;
+  bottom: 5%;
+  width: 122px;
+  height: 50px;
+}
+
+.nav-faqs {
+  right: 33.5%;
+  bottom: 5%;
+  width: 90px;
+  height: 50px;
+}
+
+.nav-feedback {
+  right: 26.5%;
+  bottom: 5%;
+  width: 85px;
+  height: 50px;
+}
+
+.nav-forms {
+  right: 20%;
+  bottom: 5%;
+  width: 75px;
+  height: 50px;
+}
+
+/* =============================================
+   Pink glow variant (for main content buttons)
+   ============================================= */
+.hotspot-pink:hover {
+  box-shadow: 0 0 20px 5px rgba(255, 76, 216, 0.7);
+}
+
+.hotspot-pink:active {
+  box-shadow: 0 0 25px 8px rgba(255, 76, 216, 1);
+}
+
+/* =============================================
+   P1 CLAN — member profile buttons
+   ============================================= */
+.btn-mugshot {
+  right: 37.5%;
+  bottom: 60%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+.btn-gc {
+  right: 29.5%;
+  bottom: 42%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+.btn-ch {
+  right: 44.5%;
+  bottom: 25%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+.btn-ro {
+  right: 34.5%;
+  bottom: 15%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+/* Info/main circular button (used in index + P1) */
+.btn-main {
+  border-radius: 50%;
+  right: 27%;
+  bottom: 16%;
+  width: 90px;
+  height: 90px;
+}
+
+/* P6 forms content button */
+.btn-forms-main {
+  right: 25%;
+  bottom: 40%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+/* Mobile nav fallback is hidden by default; the media query below reveals it
+   only on small screens, where the on-image hotspot nav buttons are hidden. */
+.mobile-nav {
+  display: none;
+}
+
+/* =============================================
+   Mobile responsiveness
+   ============================================= */
+@media (max-width: 768px) {
+  .btn-main {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10%;
+  }
+
+  .btn-main:hover {
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  .btn-main:active {
+    transform: translateX(-50%) scale(0.95);
+  }
+
+  .nav-identity,
+  .nav-news,
+  .nav-faqs,
+  .nav-feedback,
+  .nav-forms {
+    display: none;
+  }
+
+  /* Mobile nav fallback — stack vertically */
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .mobile-nav a {
+    color: #fff;
+    background: rgba(13, 91, 102, 0.85);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+  }
+}
