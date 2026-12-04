@@ -25,6 +25,23 @@ body {
 }
 
 /* =============================================
+   Aspect-ratio-locked stage — mirrors exactly where
+   `background-size: contain` renders the background
+   image, so percentage-positioned hotspots stay
+   aligned to it at any viewport size/shape.
+   ============================================= */
+.stage {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, calc(100vh * 1067 / 800));
+  height: min(100vh, calc(100vw * 800 / 1067));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* =============================================
    Base button reset
    ============================================= */
 .hotspot {
@@ -106,11 +123,11 @@ body {
    Pink glow variant (for main content buttons)
    ============================================= */
 .hotspot-pink:hover {
-  box-shadow: 0 0 20px 5px rgba(255, 76, 216, 0.7);
+  box-shadow: inset 0 0 20px 5px rgba(255, 76, 216, 0.7);
 }
 
 .hotspot-pink:active {
-  box-shadow: 0 0 25px 8px rgba(255, 76, 216, 1);
+  box-shadow: inset 0 0 25px 8px rgba(255, 76, 216, 1);
 }
 
 /* =============================================
@@ -151,10 +168,17 @@ body {
 /* Info/main circular button (used in index + P1) */
 .btn-main {
   border-radius: 50%;
-  right: 27%;
-  bottom: 16%;
-  width: 90px;
-  height: 90px;
+  right: 12.75%;
+  bottom: 13.5%;
+  width: 12.84%;
+  height: 18.25%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.btn-main:active {
+  background-image: url('LP-Clk-2.png') !important;
 }
 
 /* P6 forms content button */
@@ -177,10 +201,13 @@ body {
    ============================================= */
 @media (max-width: 768px) {
   .btn-main {
+    position: fixed;
     right: auto;
     left: 50%;
     transform: translateX(-50%);
     bottom: 10%;
+    width: 90px;
+    height: 90px;
   }
 
   .btn-main:hover {
