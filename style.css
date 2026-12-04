@@ -177,6 +177,10 @@ body {
   background-position: center;
 }
 
+.btn-main:hover {
+  box-shadow: none;
+}
+
 .btn-main:active {
   background-image: url('LP-Clk-2.png') !important;
 }
