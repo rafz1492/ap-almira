@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almira Clan — Clan Member Information</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@600&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #f0f4f5;
+      color: #222;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: linear-gradient(to right, #0a3f48, #0d6670, #0a3f48);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title-group { line-height: 1.1; }
+
+    .header-sub {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.8);
+      font-style: italic;
+    }
+
+    .header-main {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+
+    .header-tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: 0.95rem;
+      color: #8fcf3a;
+      margin-left: 8px;
+      align-self: flex-end;
+      padding-bottom: 4px;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 28px 32px 48px;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ── Reference box ── */
+    .ref-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .ref-box {
+      border: 1px solid #aaa;
+      padding: 4px 10px;
+      font-size: 0.62rem;
+      text-align: center;
+      min-width: 120px;
+      color: #555;
+    }
+
+    .ref-box strong { display: block; font-size: 0.68rem; color: #222; }
+
+    /* ── Page title ── */
+    .page-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0d5b66;
+      text-align: center;
+      margin: 16px 0 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Section header band ── */
+    .section-header {
+      background: #0d5b66;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 5px 12px;
+      margin-bottom: 0;
+    }
+
+    /* ── Form table grid ── */
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #b0c4c8;
+      margin-bottom: 24px;
+    }
+
+    .form-table td {
+      border: 1px solid #b0c4c8;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+
+    .field-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #0d5b66;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .field-hint {
+      font-size: 0.58rem;
+      color: #888;
+      display: block;
+      margin-bottom: 3px;
+      font-style: italic;
+    }
+
+    .field-optional {
+      font-size: 0.58rem;
+      color: #888;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #aaa;
+      outline: none;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      color: #222;
+      background: transparent;
+      padding: 3px 2px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-bottom-color: #0d5b66;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    /* Radio options */
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      margin-top: 4px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #333;
+    }
+
+    .radio-option input[type="radio"] {
+      width: auto;
+      border: none;
+      border-bottom: none;
+      accent-color: #0d5b66;
+      cursor: pointer;
+    }
+
+    /* Sub-section title inside table */
+    .sub-section-title {
+      background: #e8f4f5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0d5b66;
+      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px;
+    }
+
+    /* ── Notice at bottom ── */
+    .notice {
+      font-size: 0.65rem;
+      color: #555;
+      font-style: italic;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ── Submit button ── */
+    .submit-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .submit-btn {
+      background: #0d5b66;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .submit-btn:hover  { background: #0a4a55; }
+    .submit-btn:active { transform: scale(0.97); }
+    .submit-btn:disabled { background: #888; cursor: not-allowed; }
+
+    /* ── Toast notification ── */
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1ecfb0;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    .toast.error { background: #c0392b; }
+    .toast.show  { display: block; }
+
+    @media (max-width: 600px) {
+      .page { padding: 16px; }
+      .radio-grid { grid-template-columns: 1fr; }
+      .page-title { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site header -->
+  <header class="site-header">
+    <div class="header-title-group">
+      <div class="header-sub">Abundio - Pascuala</div>
+      <div class="header-main">ALMIRA</div>
+    </div>
+    <div class="header-tagline">You are a vital link to our lineage</div>
+  </header>
+
+  <div class="page">
+
+    <!-- Reference number (admin use) -->
+    <div class="ref-row">
+      <div class="ref-box">
+        <strong>Reference No.</strong>
+        (For Web Admin Use Only)
+      </div>
+    </div>
+
+    <h1 class="page-title">AP Almira Clan Member Information</h1>
+
+    <form id="clanForm" novalidate>
+
+      <!-- ══════════════════════════════
+           PERSONAL INFORMATION
+           ══════════════════════════════ -->
+      <div class="section-header">Personal Information</div>
+      <table class="form-table">
+
+        <!-- Name + Nickname -->
+        <tr>
+          <td style="width:65%">
+            <span class="field-label">Name</span>
+            <span class="field-hint">First, Middle, Last</span>
+            <input type="text" name="name" placeholder="First, Middle, Last" required>
+          </td>
+          <td>
+            <span class="field-label">Nickname</span>
+            <input type="text" name="nickname" placeholder="Nickname">
+          </td>
+        </tr>
+
+        <!-- Sex + Gender Identity -->
+        <tr>
+          <td>
+            <span class="field-label">Sex <span class="field-optional">(assigned at birth)</span></span>
+            <div style="display:flex; gap:16px; margin-top:4px;">
+              <label class="radio-option"><input type="radio" name="sex" value="Male"> Male</label>
+              <label class="radio-option"><input type="radio" name="sex" value="Female"> Female</label>
+            </div>
+          </td>
+          <td>
+            <span class="field-label">Gender Identity</span>
+            <input type="text" name="gender_identity" placeholder="e.g. Non-binary, Prefer not to say">
+          </td>
+        </tr>
+
+        <!-- Birthday + Siblings -->
+        <tr>
+          <td>
+            <span class="field-label">Birthday</span>
+            <input type="date" name="birthday">
+            <span class="field-hint">mm/dd/yyyy</span>
+          </td>
+          <td>
+            <span class="field-label">Siblings</span>
+            <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+              <div style="flex:1">
+                <span class="field-hint" style="margin:0">Total</span>
+                <input type="number" name="siblings_total" placeholder="0" min="0" style="width:100%">
+              </div>
+              <div style="flex:2">
+                <span class="field-hint" style="margin:0">Birth order (1st, 2nd, etc.)</span>
+                <input type="text" name="birth_order" placeholder="e.g. 1st">
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Educational Attainment -->
+        <tr>
+          <td colspan="2">
+            <span class="field-label">Highest Educational Attainment <span class="field-optional">(optional)</span></span>
+            <input type="text" name="education" placeholder="e.g. Bachelor's Degree in Nursing">
+          </td>
+        </tr>
+
+      </table>
+
+      <!-- ══════════════════════════════
+           CONTACT INFORMATION
+           ══════════════════════════════ -->
+      <div class="section-header">Contact Information</div>
+      <table class="form-table">
+        <tr>
+          <td style="width:35%; vertical-align:top;">
+            <span class="field-label">Contact Info</span>
+            <span class="field-hint">Phone, email and social media info</span>
+            <textarea name="contact_info" placeholder="e.g. +63 912 345 6789&#10;email@example.com&#10;FB: John Almira"></textarea>
+          </td>
+          <td>
+            <span class="field-label">Address</span>
+            <textarea name="address" placeholder="Complete address (house no., street, barangay, city, province)"></textarea>
+          </td>
+        </tr>
+      </table>
+
+      <!-- ══════════════════════════════
+           ANCESTORS — AP Almira Family Origin
+           ══════════════════════════════ -->
+      <div class="section-header">Ancestors</div>
+      <table class="form-table">
+        <tr>
+          <td colspan="2" class="sub-section-title">AP Almira Family Origin</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <span class="field-label">Family Name <span class="field-optional">(Please mark your choice)</span></span>
+            <div class="radio-grid" style="margin-top:8px;">
+              <label class="radio-option"><input type="radio" name="family_origin" value="Atanacia Almira - Bonifacio BANAGAN"> Atanacia Almira - Bonifacio BANAGAN</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Eufrocina Alpajora - Mariano ALMIRA"> Eufrocina Alpajora - Mariano ALMIRA</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Tomasa Almira - Mauricio BATAANON"> Tomasa Almira - Mauricio BATAANON</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Bonifacia Jugueta - Roman ALMIRA"> Bonifacia Jugueta - Roman ALMIRA</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Favia Laureles - Alberto ALMIRA"> Favia Laureles - Alberto ALMIRA</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Severa Almira - Cirilo AMAN"> Severa Almira - Cirilo AMAN</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Agueda Manaog - Marcelo ALMIRA"> Agueda Manaog - Marcelo ALMIRA</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Filomena Almira - Miguel REMOLONA"> Filomena Almira - Miguel REMOLONA</label>
+              <label class="radio-option"><input type="radio" name="family_origin" value="Balbina Almira - Ceferino JUGUETA"> Balbina Almira - Ceferino JUGUETA</label>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- ══════════════════════════════
+           PARENTS
+           ══════════════════════════════ -->
+      <div class="section-header">Parents</div>
+      <table class="form-table">
+
+        <!-- Mother -->
+        <tr>
+          <td style="width:65%">
+            <span class="field-label">Mother <span class="field-optional">(Name)</span></span>
+            <span class="field-hint">First, Middle, Last</span>
+            <input type="text" name="mother_name" placeholder="First, Middle, Last">
+          </td>
+          <td>
+            <span class="field-label">Nickname</span>
+            <input type="text" name="mother_nickname" placeholder="Nickname">
+          </td>
+        </tr>
+
+        <!-- Father -->
+        <tr>
+          <td>
+            <span class="field-label">Father <span class="field-optional">(Name)</span></span>
+            <span class="field-hint">First, Middle, Last</span>
+            <input type="text" name="father_name" placeholder="First, Middle, Last">
+          </td>
+          <td>
+            <span class="field-label">Nickname</span>
+            <input type="text" name="father_nickname" placeholder="Nickname">
+          </td>
+        </tr>
+
+      </table>
+
+      <p class="notice">
+        PLEASE NOTE THAT THE RECORDS OF SIBLINGS AND OWN IMMEDIATE FAMILY, IF ANY,<br>
+        WILL BE AUTOMATICALLY GENERATED BY THE SYSTEM
+      </p>
+
+      <!-- Submit -->
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Information</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ── REPLACE THIS WITH YOUR GOOGLE APPS SCRIPT WEB APP URL ──
+    const SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+    const form      = document.getElementById('clanForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const toast     = document.getElementById('toast');
+
+    function showToast(msg, isError = false) {
+      toast.textContent = msg;
+      toast.className = 'toast show' + (isError ? ' error' : '');
+      setTimeout(() => { toast.className = 'toast'; }, 4000);
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Basic required check
+      const name = form.querySelector('[name="name"]').value.trim();
+      if (!name) {
+        showToast('Please enter your full name.', true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      // Collect all form values
+      const data = {
+        name:            form.querySelector('[name="name"]').value.trim(),
+        nickname:        form.querySelector('[name="nickname"]').value.trim(),
+        sex:             (form.querySelector('[name="sex"]:checked') || {}).value || '',
+        gender_identity: form.querySelector('[name="gender_identity"]').value.trim(),
+        birthday:        form.querySelector('[name="birthday"]').value,
+        siblings_total:  form.querySelector('[name="siblings_total"]').value,
+        birth_order:     form.querySelector('[name="birth_order"]').value.trim(),
+        education:       form.querySelector('[name="education"]').value.trim(),
+        contact_info:    form.querySelector('[name="contact_info"]').value.trim(),
+        address:         form.querySelector('[name="address"]').value.trim(),
+        family_origin:   (form.querySelector('[name="family_origin"]:checked') || {}).value || '',
+        mother_name:     form.querySelector('[name="mother_name"]').value.trim(),
+        mother_nickname: form.querySelector('[name="mother_nickname"]').value.trim(),
+        father_name:     form.querySelector('[name="father_name"]').value.trim(),
+        father_nickname: form.querySelector('[name="father_nickname"]').value.trim(),
+        submitted_at:    new Date().toISOString(),
+      };
+
+      try {
+        await fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        showToast('✓ Information submitted successfully! Thank you.');
+        form.reset();
+      } catch (err) {
+        showToast('Submission failed. Please check your connection and try again.', true);
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Information';
+      }
+    });
+  </script>
+
+</body>
+</html>
