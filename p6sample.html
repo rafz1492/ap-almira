@@ -105,6 +105,7 @@
       letter-spacing: 0.3px;
       margin: 18px 0 34px;
       text-transform: uppercase;
+      text-align: center;
     }
 
     /* Section ribbon + box */
@@ -142,6 +143,12 @@
     .row-label, .row-input, .row-divider {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
+    }
+
+    /* Personal Information section: split the column line evenly in half */
+    .personal-info-box > .row-label,
+    .personal-info-box > .row-input {
+      grid-template-columns: 1fr 1fr;
     }
 
     .row-divider {
@@ -216,6 +223,13 @@
       font-weight: 500;
     }
 
+    /* Color the Siblings Total number input's up/down arrows navy instead of default black */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+      filter: invert(27%) sepia(89%) saturate(1352%) hue-rotate(195deg) brightness(94%) contrast(96%);
+    }
+
     input:focus, textarea:focus { background: #f3f7fc; }
 
     textarea { resize: vertical; min-height: 36px; font-style: italic; }
@@ -282,7 +296,7 @@
     }
 
     .radio-columns .col { display: flex; flex-direction: column; gap: 10px; }
-    .radio-columns .col:first-child { border-right: 1px solid var(--black-border); padding-right: 16px; }
+    .radio-columns .col:first-child { padding-right: 16px; }
     .radio-columns .col:last-child { padding-left: 16px; }
 
     .note-text {
@@ -366,7 +380,7 @@
 
       <div class="section">
         <div class="ribbon-wrap"><div class="ribbon">PERSONAL INFORMATION</div></div>
-        <div class="box">
+        <div class="box personal-info-box">
 
           <div class="row-label">
             <div class="field-label">Name</div>
@@ -378,17 +392,14 @@
           </div>
 
           <div class="row-label">
-            <div class="field-label inline-field">
-              <span>Sex <span class="note">(assigned at birth)</span></span>
-              <span class="radio-f-m">
-                <label class="radio-label"><input type="radio" name="Sex" value="F" required> F</label>
-                <label class="radio-label"><input type="radio" name="Sex" value="M"> M</label>
-              </span>
-            </div>
+            <div class="field-label">Sex <span class="note">(assigned at birth)</span></div>
             <div class="field-label">Gender Identity</div>
           </div>
           <div class="row-input">
-            <div></div>
+            <div class="radio-f-m">
+              <label class="radio-label"><input type="radio" name="Sex" value="F" required> F</label>
+              <label class="radio-label"><input type="radio" name="Sex" value="M"> M</label>
+            </div>
             <div><input type="text" name="Gender Identity"></div>
           </div>
 
@@ -405,8 +416,7 @@
           </div>
 
           <div class="row-label">
-            <div class="field-label">Highest Educational Attainment <span class="note">(optional)</span></div>
-            <div></div>
+            <div class="field-label" style="grid-column: 1 / -1; border-right: none;">Highest Educational Attainment <span class="note">(optional)</span></div>
           </div>
           <div class="row-input">
             <div style="grid-column: 1 / -1;"><input type="text" name="Education"></div>
@@ -495,6 +505,15 @@ document.getElementById('memberForm').addEventListener('submit', function(e) {
   e.preventDefault();
 
   const form = e.target;
+
+  const motherName = form.querySelector('[name="Mother Full Name"]').value.trim();
+  const fatherName = form.querySelector('[name="Father Full Name"]').value.trim();
+
+  if (!motherName && !fatherName) {
+    alert('Please enter at least one parent — Mother or Father — who is part of the AP Almira clan.');
+    return;
+  }
+
   const formData = new FormData(form);
 
   fetch(scriptURL, {

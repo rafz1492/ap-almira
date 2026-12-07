@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AP Almira Clan – Submitted Records</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0e4f94;
+      --navy-border: #44607e;
+      --black-border: #222222;
+      --lavender: #edeef5;
+      --text-italic: #3a5c82;
+      --page-max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Verdana, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      background: #ffffff;
+    }
+
+    .header {
+      position: relative;
+      height: 205px;
+      background: url('almira_banner.png') left top / cover no-repeat;
+    }
+
+    .page-wrapper {
+      padding: 10px 28px 50px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+
+    .back-link {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .main-title {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      letter-spacing: 0.3px;
+      margin: 18px 0 20px;
+      text-transform: uppercase;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      border: 1.5px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      width: 280px;
+      max-width: 100%;
+      outline: none;
+      color: #1a1a1a;
+    }
+
+    .search-box:focus { border-color: var(--navy); background: #f3f7fc; }
+
+    .record-count {
+      font-size: 0.85rem;
+      color: var(--text-italic);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 2px solid var(--navy-border);
+      border-radius: 8px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 1100px;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      padding: 10px 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      position: sticky;
+      top: 0;
+    }
+
+    thead th .arrow {
+      margin-left: 4px;
+      font-size: 0.7rem;
+      color: #ffd700;
+      opacity: 1;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-top: 1px solid #dde3ea;
+      vertical-align: top;
+      max-width: 240px;
+    }
+
+    tbody tr:nth-child(even) { background: var(--lavender); }
+    tbody tr:hover { background: #e4ecf7; }
+
+    .state-row td {
+      text-align: center;
+      padding: 32px 12px;
+      color: var(--text-italic);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .state-row.error td { color: #a3291c; }
+
+    @media (max-width: 720px) {
+      .header { height: 150px; }
+      .page-wrapper { padding: 10px 16px 40px; }
+      .main-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header"></div>
+
+  <div class="page-wrapper">
+
+    <div class="top-row">
+      <a class="back-link" href="P6_FORMS.html">&larr; Back to Forms</a>
+    </div>
+
+    <h2 class="main-title">AP Almira Clan — Submitted Records</h2>
+
+    <div class="toolbar">
+      <input type="search" class="search-box" id="searchBox" placeholder="Search by name, reference no., family origin…">
+      <span class="record-count" id="recordCount"></span>
+    </div>
+
+    <div class="table-scroll">
+      <table id="recordsTable">
+        <thead>
+          <tr id="headerRow"></tr>
+        </thead>
+        <tbody id="recordsBody">
+          <tr class="state-row"><td colspan="17">Loading records…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Same deployed Apps Script web app used by p6sample.html / p6fromdocs.html
+// to write submissions — doGet() on that script returns them back as JSON.
+const scriptURL = 'https://script.google.com/macros/s/AKfycby1nAzA8beoBFvVAPbsvc6yQohERUd1tb-OH-NcntTtr0ndhSIU3lMiFcsPoxr5Ki-0oQ/exec';
+
+let allHeaders = [];
+let allRows = [];
+let sortColumn = null;
+let sortAsc = true;
+
+const headerRow = document.getElementById('headerRow');
+const recordsBody = document.getElementById('recordsBody');
+const recordCount = document.getElementById('recordCount');
+const searchBox = document.getElementById('searchBox');
+
+function renderState(message, isError) {
+  headerRow.innerHTML = '';
+  recordsBody.innerHTML =
+    '<tr class="state-row' + (isError ? ' error' : '') + '"><td colspan="17">' + message + '</td></tr>';
+  recordCount.textContent = '';
+}
+
+function formatCell(value) {
+  if (value === undefined || value === null || value === '') return '';
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
+    const d = new Date(value);
+    if (!isNaN(d)) return d.toLocaleString();
+  }
+  return String(value);
+}
+
+function renderHeaders() {
+  headerRow.innerHTML = allHeaders.map(function (h, i) {
+    const arrow = sortColumn === i ? (sortAsc ? '▲' : '▼') : '';
+    return '<th data-col="' + i + '">' + h + '<span class="arrow">' + arrow + '</span></th>';
+  }).join('');
+
+  Array.from(headerRow.children).forEach(function (th) {
+    th.addEventListener('click', function () {
+      const col = Number(th.getAttribute('data-col'));
+      if (sortColumn === col) {
+        sortAsc = !sortAsc;
+      } else {
+        sortColumn = col;
+        sortAsc = true;
+      }
+      renderRows();
+    });
+  });
+}
+
+function renderRows() {
+  const query = searchBox.value.trim().toLowerCase();
+
+  let rows = allRows.filter(function (row) {
+    if (!query) return true;
+    return allHeaders.some(function (h) {
+      return String(row[h] || '').toLowerCase().indexOf(query) !== -1;
+    });
+  });
+
+  if (sortColumn !== null) {
+    const key = allHeaders[sortColumn];
+    rows = rows.slice().sort(function (a, b) {
+      const av = String(a[key] || '').toLowerCase();
+      const bv = String(b[key] || '').toLowerCase();
+      if (av < bv) return sortAsc ? -1 : 1;
+      if (av > bv) return sortAsc ? 1 : -1;
+      return 0;
+    });
+  }
+
+  renderHeaders();
+
+  if (rows.length === 0) {
+    recordsBody.innerHTML = '<tr class="state-row"><td colspan="' + allHeaders.length + '">No matching records.</td></tr>';
+  } else {
+    recordsBody.innerHTML = rows.map(function (row) {
+      return '<tr>' + allHeaders.map(function (h) {
+        return '<td>' + formatCell(row[h]).replace(/</g, '&lt;') + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+  }
+
+  recordCount.textContent = rows.length + ' of ' + allRows.length + ' record' + (allRows.length === 1 ? '' : 's');
+}
+
+async function loadRecords() {
+  try {
+    const response = await fetch(scriptURL, { method: 'GET' });
+    if (!response.ok) throw new Error('Request failed with status ' + response.status);
+
+    const data = await response.json();
+    allHeaders = data.headers || [];
+    allRows = data.rows || [];
+
+    if (allHeaders.length === 0) {
+      renderState('No records have been submitted yet.', false);
+      return;
+    }
+
+    renderRows();
+  } catch (err) {
+    console.error(err);
+    renderState('Could not load records right now. Please try again later.', true);
+  }
+}
+
+searchBox.addEventListener('input', renderRows);
+loadRecords();
+</script>
+
+</body>
+</html>

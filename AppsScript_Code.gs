@@ -3,8 +3,39 @@
  * that should collect AP Almira Clan Member Information submissions.
  * Then Deploy > New deployment > Web app > Execute as "Me",
  * Who has access "Anyone" — and use the resulting /exec URL
- * as scriptURL in p6sample.html / p6fromdocs.html.
+ * as scriptURL in p6sample.html / p6fromdocs.html / P6_RECORDS.html.
+ *
+ * After editing this file, open the Apps Script project behind the
+ * sheet, paste the full contents over the existing code, then
+ * Deploy > Manage deployments > edit the existing deployment > New
+ * version, so the /exec URL already used by the site starts serving
+ * doGet too.
  */
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var values = sheet.getDataRange().getValues();
+
+  if (values.length === 0) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ headers: [], rows: [] }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var headers = values[0];
+  var rows = values.slice(1).map(function (record) {
+    var row = {};
+    headers.forEach(function (header, i) {
+      var cell = record[i];
+      row[header] = (cell instanceof Date) ? cell.toISOString() : cell;
+    });
+    return row;
+  });
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ headers: headers, rows: rows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
 

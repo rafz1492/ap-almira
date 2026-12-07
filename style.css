@@ -194,6 +194,37 @@ body {
   border-radius: 50%;
 }
 
+/* P6 forms — link to the submitted-records viewer */
+.view-records-link {
+  position: absolute;
+  right: 20%;
+  bottom: 30%;
+  background: rgba(13, 91, 102, 0.85);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.view-records-link:hover {
+  box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.8);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .view-records-link {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+  }
+}
+
 /* Mobile nav fallback is hidden by default; the media query below reveals it
    only on small screens, where the on-image hotspot nav buttons are hidden. */
 .mobile-nav {
