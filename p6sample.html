@@ -151,6 +151,27 @@
       grid-template-columns: 1fr 1fr;
     }
 
+    /* Sex, Birthday and Siblings share one row */
+    .row-label.sex-birthday-row,
+    .row-input.sex-birthday-row {
+      grid-template-columns: 0.7fr 1fr 1.3fr;
+    }
+
+    .row-input.sex-birthday-row > div:nth-child(2) {
+      display: flex;
+      align-items: center;
+    }
+
+    .sub-split > div:first-child {
+      display: flex;
+      align-items: center;
+    }
+
+    .sex-birthday-row > div:nth-child(1),
+    .sex-birthday-row > div:nth-child(2) {
+      border-right: 1px solid var(--navy-border);
+    }
+
     .row-divider {
       grid-template-columns: 1fr;
       background: var(--lavender);
@@ -232,32 +253,6 @@
 
     input:focus, textarea:focus { background: #eaf1fb; }
 
-    .gender-identity-input {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .gender-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 22px;
-    }
-
-    .gender-other-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .gender-other-input {
-      flex: 1;
-      min-width: 160px;
-      border-bottom: 1px solid var(--navy-border) !important;
-      background: transparent !important;
-    }
-
     textarea { resize: vertical; min-height: 36px; font-style: italic; }
 
     .sub-split {
@@ -328,12 +323,11 @@
     .note-text {
       font-style: italic;
       font-weight: 600;
-      color: var(--navy);
-      font-size: 0.92rem;
+      color: #c0392b;
+      font-size: 0.75rem;
       text-align: left;
       margin: 22px 2px;
       line-height: 1.5;
-      text-transform: uppercase;
     }
 
     .submit-row {
@@ -366,6 +360,8 @@
       .main-title { font-size: 1.5rem; }
       .row-label, .row-input { grid-template-columns: 1fr; }
       .row-label > div:first-child, .row-input > div:first-child { border-right: none; border-bottom: 1px solid var(--navy-border); }
+      .row-label.sex-birthday-row, .row-input.sex-birthday-row { grid-template-columns: 1fr; }
+      .sex-birthday-row > div:nth-child(2) { border-right: none; border-bottom: 1px solid var(--navy-border); }
       .contact-box .row-input { grid-template-columns: 1fr; }
       .radio-columns { grid-template-columns: 1fr; }
       .radio-columns .col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--black-border); padding-bottom: 10px; margin-bottom: 4px; }
@@ -417,46 +413,20 @@
             <div><input type="text" name="Nickname"></div>
           </div>
 
-          <div class="row-label">
-            <div class="field-label" style="grid-column: 1 / -1; border-right: none;">Sex <span class="note">(assigned at birth)</span></div>
-          </div>
-          <div class="row-input">
-            <div class="radio-f-m" style="grid-column: 1 / -1;">
-              <label class="radio-label"><input type="radio" name="Sex" value="F" required> F</label>
-              <label class="radio-label"><input type="radio" name="Sex" value="M"> M</label>
-            </div>
-          </div>
-
-          <div class="row-label">
-            <div class="field-label" style="grid-column: 1 / -1; border-right: none;">Gender Identity</div>
-          </div>
-          <div class="row-input">
-            <div class="gender-identity-input" style="grid-column: 1 / -1;">
-              <div class="gender-options">
-                <label class="radio-label"><input type="radio" name="Gender Identity" value="She/her/hers"> She/her/hers</label>
-                <label class="radio-label"><input type="radio" name="Gender Identity" value="He/him/his"> He/him/his</label>
-                <label class="radio-label"><input type="radio" name="Gender Identity" value="They/them/theirs"> They/them/theirs</label>
-                <label class="radio-label"><input type="radio" name="Gender Identity" value="Ze/zir/zirs"> Ze/zir/zirs</label>
-              </div>
-              <div class="gender-other-row">
-                <label class="radio-label"><input type="radio" name="Gender Identity" value="Other" id="genderOtherRadio"> Other (please specify):</label>
-                <input type="text" id="genderOtherText" class="gender-other-input">
-              </div>
-              <div class="gender-options">
-                <label class="radio-label"><input type="radio" name="Gender Identity" value="Prefer not to share / Use my name only"> Prefer not to share / Use my name only</label>
-              </div>
-            </div>
-          </div>
-
-          <div class="row-label">
+          <div class="row-label sex-birthday-row">
+            <div class="field-label">Sex <span class="note">(assigned at birth)</span></div>
             <div class="field-label">Birthday</div>
             <div class="field-label">Siblings</div>
           </div>
-          <div class="row-input">
+          <div class="row-input sex-birthday-row">
+            <div class="radio-f-m">
+              <label class="radio-label"><input type="radio" name="Sex" value="F" required> F</label>
+              <label class="radio-label"><input type="radio" name="Sex" value="M"> M</label>
+            </div>
             <div><input type="date" name="Birthday" required></div>
             <div class="sub-split">
               <div><span class="plain-label">total&nbsp;</span><input type="number" name="Siblings Total" min="0" style="width:60px;display:inline-block;"></div>
-              <div><span class="plain-label">birth order <span class="plain-note">(1st, 2nd, etc.)</span></span><input type="text" name="Birth Order"></div>
+              <div style="padding-left: 14px;"><span class="plain-label">birth order <span class="plain-note">(1st, 2nd, etc.)</span></span><input type="text" name="Birth Order"></div>
             </div>
           </div>
 
@@ -529,8 +499,7 @@
       </div>
 
       <p class="note-text">
-        Please note that the records of siblings and own immediate family, if any,<br>
-        will be automatically generated by the system
+        Please note that the records of siblings and own immediate family, if any, will be automatically generated by the system.
       </p>
 
       <div class="submit-row">
@@ -545,16 +514,6 @@
 <script>
 // === Google Forms / Sheet submission (replace with your actual script URL) ===
 const scriptURL = 'https://script.google.com/macros/s/AKfycby1nAzA8beoBFvVAPbsvc6yQohERUd1tb-OH-NcntTtr0ndhSIU3lMiFcsPoxr5Ki-0oQ/exec';
-
-// Typing in the Gender Identity "Other" box selects that radio and sends "Other: <text>" as its value,
-// so the submission keeps both that it was a custom entry and what the person actually typed.
-const genderOtherRadio = document.getElementById('genderOtherRadio');
-const genderOtherText = document.getElementById('genderOtherText');
-genderOtherText.addEventListener('input', function () {
-  const text = genderOtherText.value.trim();
-  genderOtherRadio.value = text ? ('Other: ' + text) : 'Other';
-  genderOtherRadio.checked = true;
-});
 
 document.getElementById('memberForm').addEventListener('submit', function(e) {
   e.preventDefault();
