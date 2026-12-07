@@ -165,8 +165,19 @@ body {
   border-radius: 50%;
 }
 
-/* Info/main circular button (used in index + P1) */
-.btn-main {
+/* Index landing page — CTA over the baked-in "CLICK HERE (CLAN TREES)"
+   label in LandingPage.PNG; no button graphic of its own, just a clickable
+   hotspot sized to the text, relying on the base .hotspot glow for feedback. */
+.btn-clan-trees {
+  right: 63.83%;
+  bottom: 2.375%;
+  width: 13.78%;
+  height: 5%;
+}
+
+/* Index landing page — circular "CLICK HERE / CLAN MEMBER INFO SHEET"
+   badge button, leading to the Forms page. */
+.btn-forms-badge {
   border-radius: 50%;
   right: 12.75%;
   bottom: 13.5%;
@@ -177,12 +188,46 @@ body {
   background-position: center;
 }
 
-.btn-main:hover {
+.btn-forms-badge:hover {
   box-shadow: none;
 }
 
-.btn-main:active {
-  background-image: url('LP-Clk-2.png') !important;
+.btn-forms-badge:active {
+  background-image: url('images/LP-Clk-2.png') !important;
+}
+
+/* ALMIRA wordmark badge on the landing page. */
+.btn-almira-logo {
+  right: 66.45%;
+  bottom: 7.5%;
+  width: 27.73%;
+  height: 19.52%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: default;
+}
+
+.btn-almira-logo:hover {
+  box-shadow: none;
+}
+
+.btn-almira-logo:active {
+  background-image: url('images/ALMIRAboomB.png') !important;
+}
+
+/* "You are a vital link to our lineage" tagline, positioned over the gap
+   left in LandingPage.PNG where the baked-in text used to be. */
+.lineage-tagline {
+  position: absolute;
+  right: 25.30%;
+  bottom: 5.375%;
+  width: 33.74%;
+  height: 13.125%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
 }
 
 /* P6 forms content button */
@@ -235,22 +280,8 @@ body {
    Mobile responsiveness
    ============================================= */
 @media (max-width: 768px) {
-  .btn-main {
-    position: fixed;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 10%;
-    width: 90px;
-    height: 90px;
-  }
-
-  .btn-main:hover {
-    transform: translateX(-50%) scale(1.05);
-  }
-
-  .btn-main:active {
-    transform: translateX(-50%) scale(0.95);
+  .btn-clan-trees {
+    display: none;
   }
 
   .nav-identity,

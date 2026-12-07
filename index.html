@@ -13,16 +13,40 @@
     <!-- Aspect-ratio-locked stage: always exactly matches where the
          background image is rendered by `background-size: contain`,
          so hotspot buttons stay aligned at any window size/shape. -->
-    <div class="stage" style="background-image: url('LandingPage.PNG');">
+    <div class="stage" style="background-image: url('images/LandingPage.PNG');">
 
-      <!-- Main CTA button (leads to forms) -->
+      <!-- Main CTA button, over the baked-in "CLICK HERE (CLAN TREES)" label -->
       <button
-        class="hotspot btn-main"
-        style="background-image: url('LP-Clk-1.png');"
+        class="hotspot btn-clan-trees"
+        onclick="window.location.href='P1_CLAN.html';"
+        aria-label="Go to Clan Trees"
+        title="Click!">
+      </button>
+
+      <!-- Circular "CLICK HERE / CLAN MEMBER INFO SHEET" badge, leads to Forms -->
+      <button
+        class="hotspot btn-forms-badge"
+        style="background-image: url('images/LP-Clk-1.png');"
         onclick="window.location.href='P6_FORMS.html';"
         aria-label="Get started — go to Forms"
         title="Click!">
       </button>
+
+      <!-- ALMIRA wordmark badge -->
+      <div
+        class="hotspot btn-almira-logo"
+        style="background-image: url('images/ALMIRAboomA.png');"
+        aria-hidden="true">
+      </div>
+
+      <!-- "You are a vital link to our lineage" tagline, extracted from the
+           background art into its own image so it can be animated (e.g. blinking)
+           independently of the artwork. -->
+      <div
+        class="lineage-tagline"
+        style="background-image: url('images/lineage-tagline.png');"
+        aria-hidden="true">
+      </div>
 
     </div>
 
