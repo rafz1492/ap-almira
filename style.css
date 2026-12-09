@@ -277,6 +277,13 @@ body {
 .navi-feedback.is-current { background-image: url('images/FdBakB.png'); }
 .navi-forms.is-current    { background-image: url('images/FrmB.png'); }
 
+/* On phones the bottom bar is replaced by the .mobile-nav links */
+@media (max-width: 768px) {
+  .navi-bottom {
+    display: none;
+  }
+}
+
 /* =============================================
    P1 CLAN — tree buttons and ALMIRA wordmark on the
    blank background (AP-ALMIRAlineage_LandingPage00_BLANKoo.png),
