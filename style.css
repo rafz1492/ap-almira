@@ -230,6 +230,97 @@ body {
   pointer-events: none;
 }
 
+/* =============================================
+   Shared navigation image buttons (all pages P1-P6)
+   Positions are % of the 1067x800 page artwork and are
+   the same on every page. Each button is sized to the
+   visible part of its image, so the transparent padding
+   around it is not clickable. Add `is-current` to the
+   button of the page on screen to show its "B" image.
+   ============================================= */
+.img-btn {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+.img-round {
+  border-radius: 50%;
+}
+
+.navi-prev { left: 9.18%; top: 1.50%; width: 3.09%; height: 7.17%;
+  background-image: url('images/PrvPge-L.png'); background-size: 100% 100%; }
+.navi-home { left: 13.59%; top: 1.38%; width: 5.06%; height: 6.75%;
+  background-image: url('images/HomeA.png'); background-size: 100% 100%; }
+.navi-famtree { left: 20.06%; top: 1.00%; width: 5.25%; height: 7.75%;
+  background-image: url('images/FamTreeA.png'); background-size: 155.36% 141.94%; background-position: 25.81% 15.38%; }
+.navi-next { left: 26.62%; top: 1.50%; width: 3.09%; height: 7.17%;
+  background-image: url('images/PrvPge-R.png'); background-size: 100% 100%; }
+
+.navi-identity { left: 34.30%; top: 89.00%; width: 14.06%; height: 5.62%;
+  background-image: url('images/FamId.png'); background-size: 105.33% 131.11%; background-position: 37.50% 50.00%; }
+.navi-news { left: 50.89%; top: 89.00%; width: 12.75%; height: 5.12%;
+  background-image: url('images/FamNws.png'); background-size: 110.29% 143.90%; background-position: 50.00% 38.89%; }
+.navi-faqs { left: 66.35%; top: 89.00%; width: 8.81%; height: 5.12%;
+  background-image: url('images/FAQs.png'); background-size: 125.53% 141.46%; background-position: 29.17% 41.18%; }
+.navi-feedback { left: 77.79%; top: 89.00%; width: 8.81%; height: 5.12%;
+  background-image: url('images/FdBak.png'); background-size: 164.89% 114.63%; background-position: 11.48% 33.33%; }
+.navi-forms { left: 89.32%; top: 89.00%; width: 6.94%; height: 5.12%;
+  background-image: url('images/Frm.png'); background-size: 209.46% 114.63%; background-position: 8.64% 33.33%; }
+
+/* Highlighted "B" image for the page currently on screen
+   (same size and layout as the normal image, so it lines up). */
+.navi-home.is-current     { background-image: url('images/HomeB.png'); }
+.navi-famtree.is-current  { background-image: url('images/FamTreeB.png'); }
+.navi-identity.is-current { background-image: url('images/FamIdB.png'); }
+.navi-news.is-current     { background-image: url('images/FamNwsB.png'); }
+.navi-faqs.is-current     { background-image: url('images/FAQsB.png'); }
+.navi-feedback.is-current { background-image: url('images/FdBakB.png'); }
+.navi-forms.is-current    { background-image: url('images/FrmB.png'); }
+
+/* On phones the bottom bar is replaced by the .mobile-nav links */
+@media (max-width: 768px) {
+  .navi-bottom {
+    display: none;
+  }
+}
+
+/* =============================================
+   P1 CLAN — tree buttons and ALMIRA wordmark on the
+   blank background (AP-ALMIRAlineage_LandingPage00_BLANKoo.png),
+   positions copied from the old P1_CLAN.PNG mock-up.
+   ============================================= */
+.p1-logo {
+  pointer-events: none;
+}
+
+.p1-mixgen { left: 57.92%; top: 25.00%; width: 13.03%; height: 18.25%;
+  background-image: url('images/APAmxGnD.png'); background-size: 200.72% 178.77%; background-position: 57.14% 51.30%; }
+.p1-grandch { left: 70.95%; top: 41.50%; width: 13.03%; height: 18.25%;
+  background-image: url('images/APAmxGrChd.png'); background-size: 204.32% 179.45%; background-position: 60.00% 52.59%; }
+.p1-children { left: 47.33%; top: 59.25%; width: 12.65%; height: 17.62%;
+  background-image: url('images/APAchldr.png'); background-size: 200.74% 180.14%; background-position: 57.35% 51.33%; }
+.p1-roots { left: 63.26%; top: 69.38%; width: 13.40%; height: 18.62%;
+  background-image: url('images/APAmxRts.png'); background-size: 200.70% 180.54%; background-position: 56.94% 51.67%; }
+
+.p1-logo { left: 10.65%; top: 82.08%; width: 16.85%; height: 12.76%;
+  background-image: url('images/ALMIRAboomC.png'); background-size: 107.30% 132.60%; background-position: 12.20% 28.85%; }
+
+/* =============================================
+   P1 ROOTS sub-page (AP-ALMIRAwebPage_homeSbPg00.png).
+   The buttons are drawn in the artwork, so these are
+   transparent clickable areas over them. Note this
+   artwork's top bar sits a few pixels left of the
+   other pages', so it has its own positions.
+   ============================================= */
+.roots-prev     { left: 8.62%;  top: 1.62%;  width: 2.91%;  height: 6.50%; }
+.roots-home     { left: 13.03%; top: 1.62%;  width: 5.15%;  height: 6.75%; }
+.roots-famtree  { left: 19.21%; top: 1.00%;  width: 5.44%;  height: 7.75%; }
+.roots-next     { left: 25.96%; top: 1.38%;  width: 2.91%;  height: 6.75%; }
+.roots-badge    { left: 56.89%; top: 4.13%;  width: 13.21%; height: 18.38%; }
+.roots-clickhere { left: 71.04%; top: 13.50%; width: 12.37%; height: 11.13%; }
+.roots-abundio  { left: 39.74%; top: 56.88%; width: 22.59%; height: 21.25%; }
+.roots-pascuala { left: 67.67%; top: 56.88%; width: 22.87%; height: 21.25%; }
+
 /* P6 forms content button */
 .btn-forms-main {
   right: 25%;

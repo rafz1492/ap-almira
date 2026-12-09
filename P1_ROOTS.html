@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almira Clan — The Roots</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="landing-container">
+
+    <!-- Aspect-ratio-locked stage: matches where the page artwork is drawn,
+         so the clickable areas stay on the buttons drawn in the artwork. -->
+    <div class="stage" style="background-image: url('images/AP-ALMIRAwebPage_homeSbPg00.png');">
+
+      <!-- Top nav (drawn in the artwork): previous page, Home, Clan tree, next page -->
+      <button class="hotspot roots-prev"    onclick="window.location.href='P1_CLAN.html';"   aria-label="Previous page (The Clan)"></button>
+      <button class="hotspot img-round roots-home"    onclick="window.location.href='index.html';"     aria-label="Go to Home"></button>
+      <button class="hotspot img-round roots-famtree" onclick="window.location.href='P1_CLAN.html';"   aria-label="Go to Clan page"></button>
+      <button class="hotspot roots-next"    onclick="window.location.href='UNDERCONS.html';" aria-label="Next page (coming soon)"></button>
+
+      <!-- "A-P Almira Roots" badge and "Click here, see our family tree" -->
+      <button class="hotspot hotspot-pink img-round roots-badge" onclick="window.location.href='UNDERCONS.html';" aria-label="See our family tree (coming soon)"></button>
+      <button class="hotspot roots-clickhere" onclick="window.location.href='UNDERCONS.html';" aria-label="Click here to see our family tree (coming soon)"></button>
+
+      <!-- The two founders -->
+      <button class="hotspot roots-abundio"  onclick="window.location.href='UNDERCONS.html';" aria-label="Abundio Villamayor Almira, 16 July 1853 to 7 November 1918 (coming soon)"></button>
+      <button class="hotspot roots-pascuala" onclick="window.location.href='UNDERCONS.html';" aria-label="Pascuala Pasatiempo Trinidad, 1847 to 1937 (coming soon)"></button>
+
+    </div>
+
+    <!-- Mobile nav fallback -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="P1_CLAN.html">Clan</a>
+      <a href="P2_IDENTITY.html">Identity</a>
+      <a href="P3_NEWS.html">News</a>
+      <a href="P4_FAQs.html">FAQs</a>
+      <a href="P5_FEEDBACK.html">Feedback</a>
+      <a href="P6_FORMS.html">Forms</a>
+    </nav>
+
+  </div>
+
+</body>
+</html>

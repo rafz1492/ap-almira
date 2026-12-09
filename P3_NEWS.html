@@ -8,18 +8,26 @@
 </head>
 <body>
 
-  <div class="landing-container" style="background-image: url('images/P3_NEWS.PNG');">
+  <div class="landing-container">
 
-    <!-- Top nav: Home & Clan -->
-    <button class="hotspot nav-home" onclick="window.location.href='index.html';"   aria-label="Go to Home"></button>
-    <button class="hotspot nav-clan" onclick="window.location.href='P1_CLAN.html';" aria-label="Go to Clan page"></button>
+    <!-- Aspect-ratio-locked stage: matches where the page artwork is drawn,
+         so the button images sit exactly on the buttons in the artwork. -->
+    <div class="stage" style="background-image: url('images/P3_NEWS.PNG');">
 
-    <!-- Bottom nav bar -->
-    <button class="hotspot nav-identity" onclick="window.location.href='P2_IDENTITY.html';" aria-label="Go to Identity page"></button>
-    <button class="hotspot nav-news"     onclick="window.location.href='P3_NEWS.html';"     aria-label="Go to News page"></button>
-    <button class="hotspot nav-faqs"     onclick="window.location.href='P4_FAQs.html';"     aria-label="Go to FAQs page"></button>
-    <button class="hotspot nav-feedback" onclick="window.location.href='P5_FEEDBACK.html';" aria-label="Go to Feedback page"></button>
-    <button class="hotspot nav-forms"    onclick="window.location.href='P6_FORMS.html';"    aria-label="Go to Forms page"></button>
+      <!-- Top nav: previous page, Home, Clan tree, next page -->
+      <button class="hotspot img-btn navi-prev" onclick="window.location.href='P2_IDENTITY.html';" aria-label="Previous page"></button>
+      <button class="hotspot img-btn img-round navi-home" onclick="window.location.href='index.html';" aria-label="Go to Home"></button>
+      <button class="hotspot img-btn img-round navi-famtree" onclick="window.location.href='P1_CLAN.html';" aria-label="Go to Clan page"></button>
+      <button class="hotspot img-btn navi-next" onclick="window.location.href='P4_FAQs.html';" aria-label="Next page"></button>
+
+      <!-- Bottom nav bar (the current page shows its highlighted "B" image) -->
+      <button class="hotspot img-btn navi-bottom navi-identity" onclick="window.location.href='P2_IDENTITY.html';" aria-label="Family Identity (Stories &amp; Trivia)"></button>
+      <button class="hotspot img-btn navi-bottom navi-news is-current" onclick="window.location.href='P3_NEWS.html';" aria-label="Family News &amp; Announcements" aria-current="page"></button>
+      <button class="hotspot img-btn navi-bottom navi-faqs" onclick="window.location.href='P4_FAQs.html';" aria-label="FAQs &amp; Glossary"></button>
+      <button class="hotspot img-btn navi-bottom navi-feedback" onclick="window.location.href='P5_FEEDBACK.html';" aria-label="Feedback"></button>
+      <button class="hotspot img-btn navi-bottom navi-forms" onclick="window.location.href='P6_FORMS.html';" aria-label="Forms"></button>
+
+    </div>
 
     <!-- Mobile nav fallback -->
     <nav class="mobile-nav" aria-label="Mobile navigation">
