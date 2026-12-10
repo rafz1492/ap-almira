@@ -459,10 +459,6 @@ body {
    Mobile responsiveness
    ============================================= */
 @media (max-width: 768px) {
-  .btn-clan-trees {
-    display: none;
-  }
-
   .nav-identity,
   .nav-news,
   .nav-faqs,
