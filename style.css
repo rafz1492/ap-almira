@@ -173,6 +173,12 @@ body {
   bottom: 2.375%;
   width: 13.78%;
   height: 5%;
+  /* "CLICK HERE (CLAN TREES)" label, no longer drawn into the artwork.
+     Sized and placed so it sits exactly where the old drawn-in label was. */
+  background-image: url('images/ClickClanTrees.png');
+  background-repeat: no-repeat;
+  background-size: 84.3% 45%;
+  background-position: 52.3% 54.5%;
 }
 
 /* Index landing page — circular "CLICK HERE / CLAN MEMBER INFO SHEET"
@@ -228,6 +234,18 @@ body {
   background-repeat: no-repeat;
   background-position: center;
   pointer-events: none;
+  animation: tagline-blink 1.6s ease-in-out infinite;
+}
+
+/* Tagline blink: fades out and back in. */
+@keyframes tagline-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.15; }
+}
+
+/* Visitors who ask for less motion get a still tagline. */
+@media (prefers-reduced-motion: reduce) {
+  .lineage-tagline { animation: none; }
 }
 
 /* =============================================
