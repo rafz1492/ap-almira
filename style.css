@@ -314,6 +314,37 @@ body {
 .roots-abundio  { left: 39.74%; top: 56.88%; width: 22.59%; height: 21.25%; }
 .roots-pascuala { left: 67.67%; top: 56.88%; width: 22.87%; height: 21.25%; }
 
+/* =============================================
+   P5 FEEDBACK — notebook and post-it icons placed over
+   the same icons in P5_FEEDBACK.PNG (1067x800 frame).
+   Each button is sized to the visible part of its image.
+   ============================================= */
+.fb-notebook { left: 36.55%; top: 6.12%; width: 16.68%; height: 21.25%;
+  background-image: url('images/NtbookICON1.png'); background-size: 100% 100%; }
+.fb-postit1 { left: 42.64%; top: 27.50%; width: 27.18%; height: 23.88%;
+  background-image: url('images/PostItICON1.png'); background-size: 104.14% 113.61%; background-position: 33.33% 50.00%; }
+.fb-postit2 { left: 71.42%; top: 32.62%; width: 26.80%; height: 31.00%;
+  background-image: url('images/PostItICON2.png'); background-size: 101.40% 100.81%; background-position: 25.00% 50.00%; }
+.fb-postit3 { left: 50.42%; top: 52.75%; width: 32.52%; height: 29.62%;
+  background-image: url('images/PostItICON3.png'); background-size: 110.95% 124.89%; background-position: 44.74% 33.90%; }
+
+/* The icons are tilted, so use a glow that follows their shape
+   instead of the rectangular box glow of .hotspot */
+.fb-icon:hover {
+  box-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+}
+
+.fb-icon:active {
+  box-shadow: none;
+  filter: drop-shadow(0 0 12px rgba(255, 76, 216, 1));
+}
+
+/* Clicked notebook */
+.fb-notebook:active {
+  background-image: url('images/NtbookICON2.png');
+}
+
 /* P6 forms content button */
 .btn-forms-main {
   right: 25%;
