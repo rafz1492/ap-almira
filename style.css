@@ -345,6 +345,18 @@ body {
   background-image: url('images/NtbookICON2.png');
 }
 
+/* =============================================
+   P4 FAQs — A-Z glossary book placed over the same icon
+   in P4_FAQs.PNG (1067x800 frame). Uses the .fb-icon
+   shape glow; shows A-ZbookICON2.png while clicked.
+   ============================================= */
+.faq-azbook { left: 67.57%; top: 56.13%; width: 18.65%; height: 26.25%;
+  background-image: url('images/A-ZbookICON1.png'); background-size: 100% 100%; }
+
+.faq-azbook:active {
+  background-image: url('images/A-ZbookICON2.png');
+}
+
 /* P6 forms content button */
 .btn-forms-main {
   right: 25%;
