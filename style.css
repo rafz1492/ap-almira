@@ -357,6 +357,16 @@ body {
   background-image: url('images/A-ZbookICON2.png');
 }
 
+/* =============================================
+   P2 IDENTITY — Clan Stories and Clan Trivia icons placed
+   over the same icons in P2_IDENTITY.PNG (1067x800 frame).
+   Uses the .fb-icon shape glow; no separate clicked image.
+   ============================================= */
+.id-stories { left: 40.67%; top: 11.50%; width: 20.90%; height: 28.75%;
+  background-image: url('images/StoriesICON.png'); background-size: 154.26% 137.39%; background-position: 74.38% 87.21%; }
+.id-trivia { left: 58.67%; top: 41.12%; width: 33.74%; height: 24.62%;
+  background-image: url('images/ClanTriviaICON.png'); background-size: 102.50% 109.14%; background-position: 44.44% 16.67%; }
+
 /* P6 forms content button */
 .btn-forms-main {
   right: 25%;
