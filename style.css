@@ -295,6 +295,8 @@ body {
 .p1-roots { left: 63.26%; top: 69.38%; width: 13.40%; height: 18.62%;
   background-image: url('images/APAmxRts.png'); background-size: 200.70% 180.54%; background-position: 56.94% 51.67%; }
 
+/* ALMIRA wordmark: also used on P2 Identity, whose blank artwork
+   has the wordmark in the same spot */
 .p1-logo { left: 10.65%; top: 82.08%; width: 16.85%; height: 12.76%;
   background-image: url('images/ALMIRAboomC.png'); background-size: 107.30% 132.60%; background-position: 12.20% 28.85%; }
 
