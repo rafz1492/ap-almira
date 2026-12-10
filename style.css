@@ -459,6 +459,17 @@ body {
    Mobile responsiveness
    ============================================= */
 @media (max-width: 768px) {
+  /* On phones the label would be only ~6px tall at the artwork's own scale,
+     so draw it larger, just under the ALMIRA wordmark. */
+  .btn-clan-trees {
+    right: 59%;
+    bottom: 1%;
+    width: 29%;
+    height: 6%;
+    background-size: contain;
+    background-position: center;
+  }
+
   .nav-identity,
   .nav-news,
   .nav-faqs,
