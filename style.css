@@ -462,10 +462,10 @@ body {
   /* On phones the label would be only ~6px tall at the artwork's own scale,
      so draw it larger, just under the ALMIRA wordmark. */
   .btn-clan-trees {
-    right: 59%;
-    bottom: 1%;
-    width: 29%;
-    height: 6%;
+    right: 62.5%;
+    bottom: 1.75%;
+    width: 22%;
+    height: 4.5%;
     background-size: contain;
     background-position: center;
   }
